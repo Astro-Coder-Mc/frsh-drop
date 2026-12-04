@@ -1,0 +1,6 @@
+{
+  "name": "Fresh Drop — Laundromat Mini App & Bot",
+  "description": "Self-service laundromat Telegram Mini App and aiogram v3 bot for Fresh Drop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

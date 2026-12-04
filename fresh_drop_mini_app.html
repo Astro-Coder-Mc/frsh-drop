@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fresh Drop — Self-Service Laundromat</title>
+  <meta name="description" content="Reserve washers, dryers, lockers, and add-ons at Fresh Drop self-service laundromat." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Official Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              white: '#FFFFFF',
+              cloud: '#EFF6FF',
+              sky: '#1E88E5',
+              navy: '#0B1D3A',
+              amber: '#FBBF24',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #EFF6FF;
+      color: #0B1D3A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#EFF6FF] text-[#0B1D3A] antialiased selection:bg-[#1E88E5]/20">
+  <div class="max-w-md mx-auto min-h-screen flex flex-col bg-[#EFF6FF] relative pb-28">
+
+    <!-- Header: Deep Navy to Sky Blue Gradient Card -->
+    <header class="px-4 pt-4">
+      <div
+        class="rounded-3xl p-5 text-white shadow-lg shadow-[#0B1D3A]/15 relative overflow-hidden"
+        style="background: linear-gradient(135deg, #0B1D3A 0%, #143B70 52%, #1E88E5 100%);"
+      >
+        <div class="flex items-start justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Fresh Drop Logo -->
+            <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2.5C12 2.5 5.5 9.6 5.5 14.3C5.5 17.9 8.4 20.8 12 20.8C15.6 20.8 18.5 17.9 18.5 14.3C18.5 9.6 12 2.5 12 2.5Z" fill="#FFFFFF" fill-opacity="0.95"/>
+                <circle cx="12" cy="14.4" r="3.4" stroke="#1E88E5" stroke-width="1.8"/>
+                <path d="M10.4 14.4C10.9 13.7 11.7 13.7 12.2 14.4C12.7 15.1 13.4 15.1 13.8 14.4" stroke="#1E88E5" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-xl font-bold tracking-tight leading-tight">Fresh Drop</h1>
+              <p class="text-[11px] text-blue-100/95 mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                  <i data-lucide="clock" class="w-3 h-3 shrink-0"></i>
+                  <span>7 AM–10 PM</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="whitespace-nowrap">Self-Service</span>
+              </p>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#FBBF24] text-[#0B1D3A] text-[11px] font-extrabold tracking-wide whitespace-nowrap shrink-0 shadow-sm">
+            50% OFF 1ST
+          </span>
+        </div>
+
+        <!-- Visual Loyalty Card Progress Bar -->
+        <div class="mt-4 rounded-2xl bg-white/12 border border-white/15 p-3.5 backdrop-blur-sm">
+          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs mb-2">
+            <span class="font-semibold text-white flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="award" class="w-4 h-4 text-[#FBBF24]"></i>
+              Loyalty Card
+            </span>
+            <span class="font-medium text-blue-100 tabular-nums whitespace-nowrap">3 / 10 washes · 10th wash is free</span>
+          </div>
+          <div
+            class="w-full h-2.5 rounded-full bg-[#0B1D3A]/45 overflow-hidden"
+            role="progressbar"
+            aria-valuenow="3"
+            aria-valuemin="0"
+            aria-valuemax="10"
+            aria-label="Loyalty progress: 3 of 10 washes completed"
+          >
+            <div class="h-full rounded-full bg-[#FBBF24] transition-all duration-300" style="width: 30%;"></div>
+          </div>
+          <div class="grid grid-cols-10 gap-1 mt-2" aria-hidden="true">
+            <span class="h-1 rounded-full bg-[#FBBF24]"></span>
+            <span class="h-1 rounded-full bg-[#FBBF24]"></span>
+            <span class="h-1 rounded-full bg-[#FBBF24]"></span>
+            <span class="h-1 rounded-full bg-white/25"></span>
+            <span class="h-1 rounded-full bg-white/25"></span>
+            <span class="h-1 rounded-full bg-white/25"></span>
+            <span class="h-1 rounded-full bg-white/25"></span>
+            <span class="h-1 rounded-full bg-white/25"></span>
+            <span class="h-1 rounded-full bg-white/25"></span>
+            <span class="h-1 rounded-full bg-white/25"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-4 py-5 space-y-6 flex-1">
+
+      <!-- 1. Service Selection -->
+      <section aria-labelledby="services-heading">
+        <div class="flex items-baseline justify-between mb-3">
+          <h2 id="services-heading" class="text-base font-bold text-[#0B1D3A]">1. Choose Services</h2>
+          <span class="text-xs font-medium text-[#0B1D3A]/60">Tap + to add loads</span>
+        </div>
+        <div id="services-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- 2. Live Machine Availability Grid -->
+      <section aria-labelledby="machines-heading">
+        <div class="flex items-center justify-between mb-3">
+          <h2 id="machines-heading" class="text-base font-bold text-[#0B1D3A]">2. Live Machine Availability</h2>
+          <span id="machine-availability-summary" class="text-xs font-semibold text-[#1E88E5] tabular-nums">5 Free · 2 In Use</span>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#1E88E5]/15 p-3.5 shadow-sm space-y-3.5">
+          <div>
+            <p class="text-xs font-semibold text-[#0B1D3A]/70 mb-2 flex items-center gap-1.5">
+              <i data-lucide="waves" class="w-3.5 h-3.5 text-[#1E88E5]"></i>
+              Washers (8–10 kg)
+            </p>
+            <div id="washers-grid" class="grid grid-cols-4 gap-2"></div>
+          </div>
+
+          <div class="border-t border-[#EFF6FF] pt-3">
+            <p class="text-xs font-semibold text-[#0B1D3A]/70 mb-2 flex items-center gap-1.5">
+              <i data-lucide="wind" class="w-3.5 h-3.5 text-[#1E88E5]"></i>
+              Dryers (10–12 kg)
+            </p>
+            <div id="dryers-grid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Add-Ons & Free Perks -->
+      <section aria-labelledby="addons-heading">
+        <div class="flex items-baseline justify-between mb-3">
+          <h2 id="addons-heading" class="text-base font-bold text-[#0B1D3A]">3. Add-Ons & Free Perks</h2>
+          <span class="text-xs font-medium text-[#0B1D3A]/60">Tap to include</span>
+        </div>
+        <div id="addons-grid" class="grid grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- 4. Arrival Window & Promo Code -->
+      <section aria-labelledby="arrival-heading" class="space-y-4">
+        <div>
+          <h2 id="arrival-heading" class="text-base font-bold text-[#0B1D3A] mb-2.5">4. Arrival Window</h2>
+          <div id="slots-row" class="grid grid-cols-3 gap-2" role="group" aria-label="Arrival time slots"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#1E88E5]/15 p-3.5 shadow-sm">
+          <label for="promo-input" class="block text-xs font-semibold text-[#0B1D3A] mb-2">
+            Promo Code <span class="text-[#0B1D3A]/55 font-normal">· Try FRESH50 for 50% off 1st wash</span>
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="promo-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              placeholder="Enter code (e.g. FRESH50)"
+              class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-[#EFF6FF] border border-[#1E88E5]/20 text-sm font-semibold text-[#0B1D3A] placeholder:text-[#0B1D3A]/40 focus:outline-none focus:ring-2 focus:ring-[#1E88E5] uppercase"
+            />
+            <button
+              id="apply-promo-btn"
+              type="button"
+              class="h-11 px-4 rounded-xl bg-[#0B1D3A] text-white text-sm font-semibold whitespace-nowrap shrink-0 hover:bg-[#143B70] active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E88E5]"
+            >
+              Apply
+            </button>
+          </div>
+          <p id="promo-feedback" class="text-xs mt-2 hidden" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- Price Breakdown Card (shows when items > 0) -->
+      <section id="summary-card" class="bg-white rounded-2xl border border-[#1E88E5]/15 p-4 shadow-sm hidden" aria-label="Order summary">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-[#0B1D3A]/75">
+            <span>Subtotal</span>
+            <span id="summary-subtotal" class="font-medium tabular-nums">$0.00</span>
+          </div>
+          <div id="summary-discount-row" class="flex justify-between text-[#1E88E5] font-medium hidden">
+            <span>Promo (FRESH50)</span>
+            <span id="summary-discount" class="tabular-nums">-$0.00</span>
+          </div>
+          <div class="border-t border-[#EFF6FF] pt-2 mt-2 flex justify-between text-base font-bold text-[#0B1D3A]">
+            <span>Total Due</span>
+            <span id="summary-total" class="tabular-nums">$0.00</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Inline Validation Banner -->
+    <div
+      id="checkout-error"
+      class="fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[calc(28rem-2rem)] z-30 hidden rounded-xl bg-[#0B1D3A] text-white text-xs font-medium px-3.5 py-2.5 shadow-lg flex items-center justify-between gap-2"
+      role="alert"
+    >
+      <span id="checkout-error-text"></span>
+      <button type="button" id="dismiss-error-btn" class="text-blue-200 hover:text-white font-semibold px-1.5 py-0.5" aria-label="Dismiss error">OK</button>
+    </div>
+
+    <!-- 5. Sticky Checkout Bar (Compact <= 15% mobile viewport) -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 pointer-events-none">
+      <div class="max-w-md mx-auto px-4 pb-3 pt-2 bg-gradient-to-t from-[#EFF6FF] via-[#EFF6FF]/95 to-transparent pointer-events-auto">
+        <button
+          id="checkout-btn"
+          type="button"
+          class="w-full h-14 px-4 rounded-2xl bg-[#1E88E5] hover:bg-[#1976D2] active:scale-[0.99] text-white shadow-lg shadow-[#1E88E5]/25 flex items-center justify-between gap-3 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1D3A]"
+        >
+          <div class="flex flex-col items-start text-left min-w-0">
+            <span id="checkout-meta" class="text-[11px] font-medium text-blue-100 truncate tabular-nums">
+              0 items · Machine W1
+            </span>
+            <span class="text-sm font-bold leading-tight whitespace-nowrap">
+              Reserve &amp; Checkout
+            </span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 bg-[#0B1D3A]/20 px-3 py-1.5 rounded-xl">
+            <span id="checkout-total" class="text-base font-extrabold tabular-nums">$0.00</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div
+      id="confirmation-modal"
+      class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-[#0B1D3A]/60 backdrop-blur-sm p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl border border-[#1E88E5]/15 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-[#EFF6FF] text-[#1E88E5] flex items-center justify-center shrink-0">
+              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 id="modal-title" class="text-lg font-bold text-[#0B1D3A]">Reservation Confirmed</h3>
+              <p class="text-xs text-[#0B1D3A]/65">Your machine is held for your arrival</p>
+            </div>
+          </div>
+          <button
+            id="close-modal-btn"
+            type="button"
+            class="min-w-[44px] min-h-[44px] -mr-2 -mt-2 rounded-xl flex items-center justify-center text-[#0B1D3A]/60 hover:text-[#0B1D3A] hover:bg-[#EFF6FF] transition-colors"
+            aria-label="Close confirmation"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Highlighted Locker PIN -->
+        <div class="rounded-2xl bg-[#EFF6FF] border border-[#1E88E5]/20 p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-[#1E88E5]">Personal Locker PIN</p>
+            <p class="text-xs text-[#0B1D3A]/65 mt-0.5">Use at kiosk on arrival</p>
+          </div>
+          <div id="modal-pin" class="text-2xl font-extrabold tracking-widest text-[#0B1D3A] bg-white px-3.5 py-1.5 rounded-xl border border-[#1E88E5]/20 tabular-nums">
+            #0000
+          </div>
+        </div>
+
+        <dl class="space-y-2.5 text-sm">
+          <div class="flex items-center justify-between py-1.5 border-b border-[#EFF6FF]">
+            <dt class="text-[#0B1D3A]/65">Reserved Machine</dt>
+            <dd id="modal-machine" class="font-bold text-[#0B1D3A]">W1</dd>
+          </div>
+          <div class="flex items-center justify-between py-1.5 border-b border-[#EFF6FF]">
+            <dt class="text-[#0B1D3A]/65">Arrival Window</dt>
+            <dd id="modal-slot" class="font-bold text-[#0B1D3A]">Now (15m)</dd>
+          </div>
+          <div class="flex items-start justify-between gap-4 py-1.5 border-b border-[#EFF6FF]">
+            <dt class="text-[#0B1D3A]/65 shrink-0">Services &amp; Add-Ons</dt>
+            <dd id="modal-items" class="font-medium text-[#0B1D3A] text-right"></dd>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <dt class="font-bold text-[#0B1D3A]">Total Due</dt>
+            <dd id="modal-total" class="text-lg font-extrabold text-[#1E88E5] tabular-nums">$0.00</dd>
+          </div>
+        </dl>
+
+        <p id="modal-dispatch-note" class="text-[11px] text-center text-[#0B1D3A]/55"></p>
+
+        <button
+          id="modal-done-btn"
+          type="button"
+          class="w-full h-12 rounded-2xl bg-[#0B1D3A] hover:bg-[#143B70] text-white font-semibold text-sm transition-colors"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const SERVICES = [
+        {
+          id: 'standard_wash',
+          name: 'Standard Wash (8–10 kg)',
+          price: 4.0,
+          meta: '35–40 min · Eco 30–40°C default',
+          badge: null,
+          eligibleForWashDiscount: true,
+        },
+        {
+          id: 'commercial_dry',
+          name: 'Commercial Dry (10–12 kg)',
+          price: 2.5,
+          meta: '35–40 min · Gentle high-flow heat',
+          badge: null,
+          eligibleForWashDiscount: false,
+        },
+        {
+          id: 'wash_dry_combo',
+          name: 'Wash + Dry Combo',
+          price: 6.0,
+          meta: '70–80 min total · Off-peak bundle',
+          badge: 'BEST VALUE',
+          eligibleForWashDiscount: true,
+        },
+      ];
+
+      const MACHINES = [
+        { id: 'W1', type: 'washer', label: 'W1', status: 'Free' },
+        { id: 'W2', type: 'washer', label: 'W2', status: 'Free' },
+        { id: 'W3', type: 'washer', label: 'W3', status: 'In Use' },
+        { id: 'W4', type: 'washer', label: 'W4', status: 'Free' },
+        { id: 'D1', type: 'dryer', label: 'D1', status: 'Free' },
+        { id: 'D2', type: 'dryer', label: 'D2', status: 'Free' },
+        { id: 'D3', type: 'dryer', label: 'D3', status: 'In Use' },
+      ];
+
+      const ADDONS = [
+        { id: 'detergent_pod', name: 'Detergent Pod', price: 1.0, icon: 'sparkles' },
+        { id: 'hot_drink', name: 'Hot Coffee / Tea', price: 1.5, icon: 'coffee' },
+        { id: 'personal_locker', name: 'Personal Locker', price: 0.0, icon: 'lock' },
+        { id: 'wifi_charging', name: 'Wi-Fi & Charging', price: 0.0, icon: 'wifi' },
+      ];
+
+      const TIME_SLOTS = ['Now (15m)', '18:00', '19:30'];
+
+      const state = {
+        cart: {
+          standard_wash: 0,
+          commercial_dry: 0,
+          wash_dry_combo: 0,
+        },
+        machine: 'W1',
+        addons: {
+          detergent_pod: false,
+          hot_drink: false,
+          personal_locker: false,
+          wifi_charging: false,
+        },
+        slot: 'Now (15m)',
+        promoCode: '',
+        promoApplied: false,
+        promoMessage: '',
+        promoStatus: 'idle', // 'idle' | 'applied' | 'warning' | 'error'
+      };
+
+      // Initialize Telegram WebApp SDK safely
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (typeof tg.setHeaderColor === 'function') {
+            tg.setHeaderColor('#0B1D3A');
+          }
+        } catch (_) {
+          // Safe fallback outside Telegram client
+        }
+      }
+
+      function formatMoney(val) {
+        return '$' + val.toFixed(2);
+      }
+
+      function computeTotals() {
+        let serviceSubtotal = 0;
+        let serviceCount = 0;
+        let hasWashOrCombo = false;
+
+        SERVICES.forEach((svc) => {
+          const qty = state.cart[svc.id] || 0;
+          serviceCount += qty;
+          serviceSubtotal += qty * svc.price;
+          if (qty > 0 && svc.eligibleForWashDiscount) {
+            hasWashOrCombo = true;
+          }
+        });
+
+        let addonsSubtotal = 0;
+        let addonCount = 0;
+        ADDONS.forEach((addon) => {
+          if (state.addons[addon.id]) {
+            addonCount += 1;
+            addonsSubtotal += addon.price;
+          }
+        });
+
+        const subtotal = +(serviceSubtotal + addonsSubtotal).toFixed(2);
+        let discount = 0;
+
+        if (state.promoApplied && hasWashOrCombo) {
+          // 50% off first wash (Standard Wash is $4.00 -> $2.00; Combo wash component capped at $2.00)
+          const baseWashPrice = state.cart.standard_wash > 0 ? 4.0 : 6.0;
+          discount = Math.min(2.0, +(baseWashPrice * 0.5).toFixed(2));
+        }
+
+        const total = Math.max(0, +(subtotal - discount).toFixed(2));
+        return {
+          serviceCount,
+          addonCount,
+          totalItemCount: serviceCount + addonCount,
+          hasWashOrCombo,
+          subtotal,
+          discount,
+          total,
+        };
+      }
+
+      function renderServices() {
+        const container = document.getElementById('services-list');
+        container.innerHTML = '';
+
+        SERVICES.forEach((svc) => {
+          const qty = state.cart[svc.id] || 0;
+          const card = document.createElement('div');
+          card.className =
+            'bg-white rounded-2xl border p-4 shadow-sm transition-colors ' +
+            (qty > 0 ? 'border-[#1E88E5] ring-1 ring-[#1E88E5]/20' : 'border-[#1E88E5]/15');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm font-bold text-[#0B1D3A]">${svc.name.replace(/(\([^)]+\))/, '<span class="whitespace-nowrap">$1</span>')}</h3>
+                  ${
+                    svc.badge
+                      ? `<span class="px-2 py-0.5 rounded-md bg-[#FBBF24] text-[#0B1D3A] text-[10px] font-extrabold tracking-wide">${svc.badge}</span>`
+                      : ''
+                  }
+                </div>
+                <p class="text-xs text-[#0B1D3A]/65 mt-1">${svc.meta}</p>
+                <p class="text-sm font-extrabold text-[#1E88E5] mt-1.5 tabular-nums">${formatMoney(svc.price)}</p>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0 bg-[#EFF6FF] p-1 rounded-xl border border-[#1E88E5]/15">
+                <button
+                  type="button"
+                  data-action="dec"
+                  data-service="${svc.id}"
+                  aria-label="Decrease ${svc.name} quantity"
+                  ${qty === 0 ? 'disabled' : ''}
+                  class="w-11 h-11 rounded-lg flex items-center justify-center font-bold text-[#0B1D3A] transition-colors ${
+                    qty === 0
+                      ? 'opacity-35 cursor-not-allowed'
+                      : 'bg-white shadow-sm hover:bg-blue-50 active:scale-95'
+                  }"
+                >
+                  <i data-lucide="minus" class="w-4 h-4"></i>
+                </button>
+                <span
+                  class="w-7 text-center text-sm font-bold text-[#0B1D3A] tabular-nums"
+                  aria-label="${svc.name} quantity"
+                >${qty}</span>
+                <button
+                  type="button"
+                  data-action="inc"
+                  data-service="${svc.id}"
+                  aria-label="Increase ${svc.name} quantity"
+                  class="w-11 h-11 rounded-lg bg-[#1E88E5] text-white flex items-center justify-center font-bold shadow-sm hover:bg-[#1976D2] active:scale-95 transition-all"
+                >
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function renderMachines() {
+        const washersGrid = document.getElementById('washers-grid');
+        const dryersGrid = document.getElementById('dryers-grid');
+        washersGrid.innerHTML = '';
+        dryersGrid.innerHTML = '';
+
+        MACHINES.forEach((m) => {
+          const isFree = m.status === 'Free';
+          const isSelected = state.machine === m.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.machine = m.id;
+          btn.disabled = !isFree;
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.setAttribute('aria-label', `${m.type === 'washer' ? 'Washer' : 'Dryer'} ${m.label}, ${m.status}`);
+
+          if (!isFree) {
+            btn.className =
+              'min-h-[54px] rounded-xl border border-slate-200 bg-slate-100 text-slate-400 px-2 py-2 flex flex-col items-center justify-center cursor-not-allowed';
+          } else if (isSelected) {
+            btn.className =
+              'min-h-[54px] rounded-xl border-2 border-[#1E88E5] bg-[#1E88E5] text-white px-2 py-2 flex flex-col items-center justify-center shadow-md shadow-[#1E88E5]/20 transition-all';
+          } else {
+            btn.className =
+              'min-h-[54px] rounded-xl border border-[#1E88E5]/20 bg-[#EFF6FF] text-[#0B1D3A] hover:border-[#1E88E5] px-2 py-2 flex flex-col items-center justify-center transition-all';
+          }
+
+          btn.innerHTML = `
+            <span class="text-sm font-extrabold leading-tight">${m.label}</span>
+            <span class="text-[11px] font-semibold mt-0.5 ${
+              !isFree ? 'text-slate-400' : isSelected ? 'text-blue-100' : 'text-[#1E88E5]'
+            }">${m.status}</span>
+          `;
+
+          if (m.type === 'washer') {
+            washersGrid.appendChild(btn);
+          } else {
+            dryersGrid.appendChild(btn);
+          }
+        });
+      }
+
+      function renderAddons() {
+        const container = document.getElementById('addons-grid');
+        container.innerHTML = '';
+
+        ADDONS.forEach((addon) => {
+          const active = !!state.addons[addon.id];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.addon = addon.id;
+          btn.setAttribute('aria-pressed', String(active));
+
+          btn.className =
+            'min-h-[68px] rounded-2xl border p-3.5 text-left flex flex-col justify-between gap-2 transition-all ' +
+            (active
+              ? 'bg-[#0B1D3A] border-[#0B1D3A] text-white shadow-md shadow-[#0B1D3A]/15'
+              : 'bg-white border-[#1E88E5]/15 text-[#0B1D3A] hover:border-[#1E88E5]/50 shadow-sm');
+
+          const priceLabel = addon.price === 0 ? 'Free' : `+${formatMoney(addon.price)}`;
+
+          btn.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center ${
+                active ? 'bg-[#1E88E5] text-white' : 'bg-[#EFF6FF] text-[#1E88E5]'
+              }">
+                <i data-lucide="${addon.icon}" class="w-4 h-4"></i>
+              </span>
+              <span class="text-xs font-bold tabular-nums ${
+                active ? 'text-[#FBBF24]' : addon.price === 0 ? 'text-[#1E88E5]' : 'text-[#0B1D3A]'
+              }">${priceLabel}</span>
+            </div>
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="text-xs font-bold leading-snug">${addon.name}</span>
+              ${active ? '<i data-lucide="check" class="w-3.5 h-3.5 text-[#FBBF24] shrink-0"></i>' : ''}
+            </div>
+          `;
+          container.appendChild(btn);
+        });
+      }
+
+      function renderSlots() {
+        const container = document.getElementById('slots-row');
+        container.innerHTML = '';
+
+        TIME_SLOTS.forEach((slot) => {
+          const active = state.slot === slot;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.slot = slot;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className =
+            'min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold border transition-all whitespace-nowrap ' +
+            (active
+              ? 'bg-[#1E88E5] border-[#1E88E5] text-white shadow-sm'
+              : 'bg-white border-[#1E88E5]/15 text-[#0B1D3A] hover:border-[#1E88E5]');
+          btn.textContent = slot;
+          container.appendChild(btn);
+        });
+      }
+
+      function renderPromoAndSummary() {
+        const totals = computeTotals();
+        const feedback = document.getElementById('promo-feedback');
+        const summaryCard = document.getElementById('summary-card');
+        const discountRow = document.getElementById('summary-discount-row');
+
+        if (state.promoApplied) {
+          feedback.classList.remove('hidden', 'text-red-600', 'text-[#0B1D3A]/70');
+          if (totals.hasWashOrCombo) {
+            feedback.classList.add('text-[#1E88E5]', 'font-semibold');
+            feedback.textContent = 'FRESH50 applied: -$2.00 off your first wash!';
+          } else {
+            feedback.classList.add('text-amber-700', 'font-medium');
+            feedback.textContent = 'FRESH50 saved — add a Standard Wash or Combo to apply -$2.00.';
+          }
+        } else if (state.promoStatus === 'error') {
+          feedback.classList.remove('hidden', 'text-[#1E88E5]', 'text-amber-700');
+          feedback.classList.add('text-red-600', 'font-medium');
+          feedback.textContent = state.promoMessage;
+        } else {
+          feedback.classList.add('hidden');
+        }
+
+        if (totals.totalItemCount > 0) {
+          summaryCard.classList.remove('hidden');
+          document.getElementById('summary-subtotal').textContent = formatMoney(totals.subtotal);
+          document.getElementById('summary-total').textContent = formatMoney(totals.total);
+          if (totals.discount > 0) {
+            discountRow.classList.remove('hidden');
+            document.getElementById('summary-discount').textContent = '-' + formatMoney(totals.discount);
+          } else {
+            discountRow.classList.add('hidden');
+          }
+        } else {
+          summaryCard.classList.add('hidden');
+        }
+
+        const itemLabel = totals.totalItemCount === 1 ? '1 item' : `${totals.totalItemCount} items`;
+        document.getElementById('checkout-meta').textContent = `${itemLabel} · Machine ${state.machine} · ${state.slot}`;
+        document.getElementById('checkout-total').textContent = formatMoney(totals.total);
+      }
+
+      function showCheckoutError(msg) {
+        const box = document.getElementById('checkout-error');
+        document.getElementById('checkout-error-text').textContent = msg;
+        box.classList.remove('hidden');
+      }
+
+      function hideCheckoutError() {
+        document.getElementById('checkout-error').classList.add('hidden');
+      }
+
+      function renderAll() {
+        renderServices();
+        renderMachines();
+        renderAddons();
+        renderSlots();
+        renderPromoAndSummary();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Event delegation for services
+      document.getElementById('services-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-service]');
+        if (!btn) return;
+        const id = btn.dataset.service;
+        const action = btn.dataset.action;
+        if (action === 'inc') {
+          state.cart[id] = Math.min(10, (state.cart[id] || 0) + 1);
+          hideCheckoutError();
+        } else if (action === 'dec' && state.cart[id] > 0) {
+          state.cart[id] -= 1;
+        }
+        renderAll();
+      });
+
+      // Event delegation for machines
+      function handleMachineClick(e) {
+        const btn = e.target.closest('button[data-machine]');
+        if (!btn || btn.disabled) return;
+        state.machine = btn.dataset.machine;
+        hideCheckoutError();
+        renderAll();
+      }
+      document.getElementById('washers-grid').addEventListener('click', handleMachineClick);
+      document.getElementById('dryers-grid').addEventListener('click', handleMachineClick);
+
+      // Event delegation for add-ons
+      document.getElementById('addons-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-addon]');
+        if (!btn) return;
+        const id = btn.dataset.addon;
+        state.addons[id] = !state.addons[id];
+        hideCheckoutError();
+        renderAll();
+      });
+
+      // Event delegation for arrival slots
+      document.getElementById('slots-row').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-slot]');
+        if (!btn) return;
+        state.slot = btn.dataset.slot;
+        renderAll();
+      });
+
+      // Promo code handler
+      function applyPromoCode() {
+        const input = document.getElementById('promo-input');
+        const code = (input.value || '').trim().toUpperCase();
+        state.promoCode = code;
+
+        if (code === 'FRESH50') {
+          state.promoApplied = true;
+          state.promoStatus = 'applied';
+          state.promoMessage = '';
+        } else if (!code) {
+          state.promoApplied = false;
+          state.promoStatus = 'error';
+          state.promoMessage = 'Enter a promo code first (hint: FRESH50).';
+        } else {
+          state.promoApplied = false;
+          state.promoStatus = 'error';
+          state.promoMessage = `Code "${code}" is not valid. Use FRESH50 for 50% off your first wash.`;
+        }
+        renderPromoAndSummary();
+      }
+
+      document.getElementById('apply-promo-btn').addEventListener('click', applyPromoCode);
+      document.getElementById('promo-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyPromoCode();
+        }
+      });
+
+      document.getElementById('dismiss-error-btn').addEventListener('click', hideCheckoutError);
+
+      // Generate random 4-digit locker PIN
+      function generateLockerPin() {
+        return String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      // Checkout handler
+      document.getElementById('checkout-btn').addEventListener('click', () => {
+        const totals = computeTotals();
+        if (totals.serviceCount === 0) {
+          showCheckoutError('Select at least one wash or dry service before checking out.');
+          return;
+        }
+        if (!state.machine) {
+          showCheckoutError('Select an available washer or dryer.');
+          return;
+        }
+
+        hideCheckoutError();
+
+        const selectedCart = SERVICES.filter((s) => state.cart[s.id] > 0).map((s) => ({
+          id: s.id,
+          name: s.name,
+          qty: state.cart[s.id],
+          unit_price: s.price,
+          line_total: +(s.price * state.cart[s.id]).toFixed(2),
+        }));
+
+        const selectedAddons = ADDONS.filter((a) => state.addons[a.id]).map((a) => ({
+          id: a.id,
+          name: a.name,
+          price: a.price,
+        }));
+
+        const lockerPin = generateLockerPin();
+
+        const orderPayload = {
+          machine: state.machine,
+          slot: state.slot,
+          cart: selectedCart,
+          addons: selectedAddons,
+          promo_code: state.promoApplied && totals.discount > 0 ? 'FRESH50' : null,
+          discount: totals.discount,
+          subtotal: totals.subtotal,
+          total: totals.total,
+          locker_pin: lockerPin,
+        };
+
+        let sentViaTelegram = false;
+        if (tg && typeof tg.sendData === 'function' && tg.platform && tg.platform !== 'unknown') {
+          try {
+            tg.sendData(JSON.stringify(orderPayload));
+            sentViaTelegram = true;
+          } catch (_) {
+            sentViaTelegram = false;
+          }
+        }
+
+        // Notify parent frame if previewed inside an iframe
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'FRESH_DROP_ORDER', payload: orderPayload }, '*');
+          }
+        } catch (_) {}
+
+        // Populate and open confirmation modal
+        document.getElementById('modal-pin').textContent = `#${lockerPin}`;
+        document.getElementById('modal-machine').textContent = orderPayload.machine;
+        document.getElementById('modal-slot').textContent = orderPayload.slot;
+
+        const summaryParts = [
+          ...selectedCart.map((item) => `${item.qty}× ${item.name}`),
+          ...selectedAddons.map((addon) => addon.name),
+        ];
+        document.getElementById('modal-items').textContent = summaryParts.join(', ');
+        document.getElementById('modal-total').textContent = formatMoney(orderPayload.total);
+        document.getElementById('modal-dispatch-note').textContent = sentViaTelegram
+          ? 'Receipt sent to your Telegram bot chat.'
+          : 'Browser preview mode: receipt payload ready for Telegram Bot.';
+
+        const modal = document.getElementById('confirmation-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+
+      function closeModal() {
+        const modal = document.getElementById('confirmation-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+      document.getElementById('confirmation-modal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) {
+          closeModal();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
