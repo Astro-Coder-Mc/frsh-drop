@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -31,8 +31,25 @@ import {
   type ServiceItem,
 } from '../utils/orderPricing';
 
+interface TelegramWebApp {
+  initData?: string;
+  platform?: string;
+  ready?: () => void;
+  expand?: () => void;
+  setHeaderColor?: (color: string) => void;
+  sendData?: (data: string) => void;
+}
+
+declare global {
+  interface Window {
+    Telegram?: {
+      WebApp?: TelegramWebApp;
+    };
+  }
+}
+
 interface MiniAppViewProps {
-  onOrderSubmitted: (payload: OrderPayload) => void;
+  onOrderSubmitted?: (payload: OrderPayload) => void;
 }
 
 const ADDON_ICONS: Record<AddonItem['id'], React.ComponentType<{ className?: string }>> = {
@@ -43,6 +60,18 @@ const ADDON_ICONS: Record<AddonItem['id'], React.ComponentType<{ className?: str
 };
 
 export const MiniAppView: React.FC<MiniAppViewProps> = ({ onOrderSubmitted }) => {
+  useEffect(() => {
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      try {
+        tg.ready?.();
+        tg.expand?.();
+        tg.setHeaderColor?.('#0B1D3A');
+      } catch {
+        // Safe browser fallback outside Telegram
+      }
+    }
+  }, []);
   const [cart, setCart] = useState<CartQuantities>({
     standard_wash: 0,
     commercial_dry: 0,
@@ -102,9 +131,19 @@ export const MiniAppView: React.FC<MiniAppViewProps> = ({ onOrderSubmitted }) =>
         addons,
         promoApplied,
       });
+
+      const tg = window.Telegram?.WebApp;
+      if (tg && typeof tg.sendData === 'function' && tg.platform && tg.platform !== 'unknown') {
+        try {
+          tg.sendData(JSON.stringify(payload));
+        } catch {
+          // Safe fallback if sendData is unavailable in this WebView context
+        }
+      }
+
       setCheckoutError('');
       setConfirmedOrder(payload);
-      onOrderSubmitted(payload);
+      onOrderSubmitted?.(payload);
     } catch (err) {
       setCheckoutError(err instanceof Error ? err.message : 'Unable to complete reservation.');
     }
@@ -568,7 +607,7 @@ export const MiniAppView: React.FC<MiniAppViewProps> = ({ onOrderSubmitted }) =>
                     Reservation Confirmed
                   </h4>
                   <p className="text-xs text-[#0B1D3A]/65">
-                    Payload sent to Telegram Bot simulator
+                    Your machine is held for your arrival
                   </p>
                 </div>
               </div>
