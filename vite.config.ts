@@ -22,12 +22,27 @@ export default defineConfig(() => {
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
-          }
+            if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
+              fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            }
+          },
         },
-      },
-    ],
+        {
+          name: 'copy-fresh-drop-mini-app',
+          apply: 'build',
+          closeBundle(error?: Error): void {
+            if (error) {
+              return;
+            }
+            const distDir = path.resolve(__dirname, 'dist');
+            const srcHtml = path.resolve(__dirname, 'fresh_drop_mini_app.html');
+            const distHtml = path.resolve(distDir, 'fresh_drop_mini_app.html');
+            if (fs.existsSync(distDir) && fs.existsSync(srcHtml)) {
+              fs.copyFileSync(srcHtml, distHtml);
+            }
+          },
+        },
+      ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
